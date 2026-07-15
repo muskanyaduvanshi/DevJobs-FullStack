@@ -1,0 +1,644 @@
+:root {
+  --violet: #5964e0;
+  --light-violet: #939bf4;
+  --midnight: #121721;
+  --very-dark-blue: #19202d;
+  --light-grey: #f4f6f8;
+  --gray: #9daec2;
+  --white: #ffffff;
+  --dark-grey: #6e8098;
+  --font-family: "kumbh Sans";
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fs-24: 24px;
+  --fs-20: 20px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-28: 28px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.body-midnight {
+  background: var(--midnight);
+}
+
+/* See sharedLayout.jsx for why this exists: reserves flow space equal to
+   the (position: absolute) header's height so normal-flow pages don't
+   render underneath it. Default here matches the mobile header height;
+   tablet/desktop breakpoints override it to match their own header height. */
+.route-content-offset {
+  padding-top: 95px;
+}
+
+body {
+  font-family: "Kumbh Sans", sans-serif;
+  background: var(--light-grey);
+}
+.spinner {
+  position: fixed;
+  top: 40%;
+  left: 35%;
+  z-index: 1000;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid var(--violet);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.no-data-msg {
+  display: flex;
+  justify-content: center;
+}
+body.modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+}
+.theme-toggle-container {
+  list-style: none;
+  position: relative;
+  width: 112px;
+  height: 24px;
+  display: flex;
+  flex-direction: row;
+}
+/* custom toggle box ---> changes night/day */
+.theme-toggle-checkbox {
+  -webkit-appearance: none;
+  position: relative;
+  width: 48px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+}
+/* custom sliding ball inside toggle box to toggle the theme */
+.theme-toggle-checkbox::before {
+  position: absolute;
+  content: "";
+  background: var(--violet);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: 25%;
+  left: 4px;
+  transition: left 0.8s;
+}
+.theme-toggle-checkbox:hover::before {
+  background: var(--light-violet);
+}
+/* checked state of theme-toggle to change theme */
+.theme-toggle-checkbox:checked::before {
+  left: 60%;
+}
+/* general filter bar styles */
+.filter-bar,
+.details-header-bar {
+  background: var(--white);
+  border-radius: 6px;
+}
+
+.filter-form {
+  /* positioned relative to position child elements absolute to it */
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.filter-search-container,
+.filter-location-container {
+  display: flex;
+}
+/* filter icon ---> to be display only on mobile */
+.icon-filter {
+  display: none;
+}
+.filter-search-container::after,
+.filter-location-container::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 81px;
+  background: var(--dark-grey);
+  opacity: 0.2;
+}
+.filter-search-container > input,
+.filter-location-container > input {
+  font-family: var(--font-family);
+  font-weight: var(--fw-regular);
+  font-size: 16px;
+  opacity: 0.5;
+  color: var(--very-dark-blue);
+}
+.filter-button > button {
+  text-transform: capitalize;
+}
+.filter-fullTime-container {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* custom checkbox for full time filter */
+.full-time-checkbox {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 24px;
+  border-radius: 3px;
+  background: var(--very-dark-blue);
+  cursor: pointer;
+  opacity: 0.1;
+}
+.full-time-checkbox:hover {
+  background: var(--violet);
+  opacity: 0.25;
+}
+.filter-fullTime-container > label {
+  text-transform: capitalize;
+  font-family: var(--font-family);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-16);
+  color: var(--very-dark-blue);
+}
+/* full time box when checked */
+.full-time-checkbox:checked {
+  background: var(--violet);
+  opacity: 1;
+  background-image: url("../assets/desktop/icon-check.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.button-violet {
+  font-family: var(--font-family);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-16);
+  background: var(--violet);
+  color: var(--white);
+  border: 1px solid var(--violet);
+  line-height: 19.84px;
+  cursor: pointer;
+  border-radius: 5px;
+  height: 48px;
+  width: 141px;
+}
+.button-violet:hover {
+  background: var(--light-violet);
+  border: 1px solid var(--light-violet);
+}
+
+/* button 2 styles */
+.button-light-grey {
+  font-family: var(--font-family);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-16);
+  background: var(--light-grey);
+  color: var(--violet);
+  border: 1px solid var(--light-grey);
+  line-height: 19.84px;
+  cursor: pointer;
+  border-radius: 5px;
+  height: 48px;
+  width: 141px;
+}
+
+.button-light-grey:hover {
+  background: var(--gray);
+  border: 1px solid var(--gray);
+}
+.dark-button {
+  font-family: var(--font-family);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-16);
+  line-height: 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  height: 48px;
+  width: 141px;
+  background: #3c414c;
+  color: var(--white);
+  border: 1px solid #3c414c;
+}
+.dark-button:hover {
+  background: #6a6e76;
+  border: 1px solid #6a6e76;
+}
+
+/* body contents( CARD & load-more btn ) styles  */
+.main-container {
+  position: absolute;
+  width: 1110px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 243px;
+}
+.cards-container {
+  display: grid;
+  grid-column-gap: 30px;
+  grid-row-gap: 65px;
+  width: 100%;
+  padding-top: 2%;
+}
+.load-more-btn-container {
+  height: 48px;
+  width: 141px;
+  margin: 56px auto;
+}
+
+.card {
+  position: relative;
+  width: 350px;
+  height: 228px;
+  background: var(--white);
+  border-radius: 6px;
+}
+/* logo container */
+.company-logo {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  left: 32px;
+  top: -10%;
+  border-radius: 15px;
+}
+.company-logo img {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+.time-contract-container {
+  display: flex;
+  height: 20px;
+  width: 200px;
+  position: absolute;
+  left: 32px;
+  top: calc(50% - 28px / 2 - 63.5px);
+}
+.posted-at {
+  position: relative;
+  height: 16px;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-16);
+  line-height: 20px;
+  color: var(--dark-grey);
+}
+.dot {
+  position: relative;
+  height: 4px;
+  width: 4px;
+  left: 12px;
+  top: 54%;
+  border-radius: 50%;
+  background: var(--dark-grey);
+}
+.contract {
+  position: relative;
+  left: 24px;
+  height: 16px;
+  width: 72px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--dark-grey);
+}
+.position {
+  position: absolute;
+  right: 32px;
+  height: 20px;
+  left: 32px;
+  top: calc(50% - 25px / 2 - 29px);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-20);
+  line-height: 25px;
+  color: var(--very-dark-blue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.position-typo {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-20);
+  line-height: 25px;
+  color: var(--very-dark-blue);
+}
+a {
+  text-decoration: none;
+}
+.link-to-details-page {
+  text-decoration: none;
+  color: inherit;
+}
+.link-to-details-page:hover {
+  color: var(--dark-grey);
+}
+.company-name {
+  position: absolute;
+  width: auto;
+  height: 20px;
+  left: 32px;
+  top: calc(50% - 20px / 2 + 5.5px);
+  font-family: var(--font-family);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-16);
+  line-height: 20px;
+  color: var(--dark-grey);
+}
+.location {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-14);
+  line-height: 17.36px;
+  height: 17px;
+  width: 286px;
+  color: var(--violet);
+  text-transform: capitalize;
+}
+.company-location {
+  position: absolute;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-14);
+  line-height: 17.36px;
+  height: 17px;
+  width: 286px;
+  left: 32px;
+  top: calc(50% - 17px / 2 + 64px);
+  color: var(--violet);
+  text-transform: capitalize;
+}
+
+.remove-default {
+  -webkit-appearance: none;
+}
+input[type="text"] {
+  border-style: none;
+}
+input[type="text"]:focus {
+  outline: none;
+}
+input[type="text"]:valid {
+  opacity: 1;
+}
+.modal {
+  /* initially hide modal */
+  display: none;
+}
+.modal-container {
+  position: fixed;
+  width: 327px;
+  height: 217px;
+  left: 24px;
+  top: 225px;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: 6px;
+  z-index: 9;
+}
+.modal-overlay {
+  z-index: 1;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgb(0, 0, 0, 0.5);
+}
+
+/* details page styles */
+/* class for description paragraphs */
+.details-description {
+  font-family: "Kumbh Sans";
+  font-style: normal;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-16);
+  line-height: 26px;
+  color: var(--dark-grey);
+}
+/* class for heading 3 */
+.details-h3 {
+  font-family: "Kumbh Sans";
+  font-weight: var(--fw-bold);
+  font-size: 20px;
+  line-height: 25px;
+  color: var(--very-dark-blue);
+  text-transform: capitalize;
+}
+/* class for req and role list points container */
+.list-container {
+  list-style: none;
+  max-width: 639px;
+  margin: 0 0 24px 30px;
+  color: var(--dark-grey);
+  line-height: 27px;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-16);
+}
+/* custom req list bullet points */
+.requirements-list > li::before {
+  content: "\2022";
+  width: 4px;
+  height: 4px;
+  color: var(--violet);
+  display: inline-block;
+  margin-right: 32px;
+  margin-left: -2em;
+}
+.roles-list {
+  /* counter for custom roles list numbers */
+  counter-reset: one;
+}
+.roles-list > li::before {
+  counter-increment: one;
+  content: counter(one);
+  width: 2em;
+  height: 26px;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-16);
+  color: var(--violet);
+  display: inline-block;
+  margin-left: -2em;
+}
+/* ================================================================
+   Details page layout - rewritten to use normal flow (flex/block)
+   instead of fixed pixel `position: absolute` coordinates.
+
+   Why: the original coordinates (e.g. `top: calc(50% - 234px / 2 -
+   336.5px)`, `top: 326px`) were hand-tuned for one single hardcoded
+   job's exact text length. Real job data from the API varies in
+   description/requirements/role length per job, so those fixed
+   offsets don't line up and content overlaps. Flow layout adapts to
+   whatever content is actually rendered. Colors, font sizes, weights,
+   spacing scale and grouping are unchanged from the original design.
+   ================================================================ */
+.details-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 32px;
+  margin: 32px auto 0;
+  max-width: 1110px;
+}
+.details-company-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+}
+.details-company-logo img {
+  max-width: 60%;
+  max-height: 60%;
+}
+.details-companyNameSite-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.details-company-name {
+  font-family: "Kumbh Sans";
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-24);
+  color: var(--very-dark-blue);
+  overflow-wrap: anywhere;
+}
+.details-company-site {
+  font-family: "Kumbh Sans";
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-16);
+  color: var(--dark-grey);
+  overflow-wrap: anywhere;
+}
+.details-companyLink-btn-container {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.details-position-info-container {
+  position: relative;
+  width: 100%;
+  max-width: 1110px;
+  margin: 24px auto 0;
+  background: var(--white);
+  border-radius: 6px;
+}
+/* main container for body */
+.details-main-info-container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 48px 48px;
+}
+.details-position-about {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.main-apply-now-btn-container {
+  flex-shrink: 0;
+}
+.details-time-contract-container {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  color: var(--dark-grey);
+  margin-bottom: 12px;
+}
+/* position title */
+.details-position {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-28);
+  color: var(--very-dark-blue);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.details-location {
+  display: block;
+}
+
+.details-position-description {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 32px 0;
+}
+.requirements-heading {
+  margin: 0 0 20px 0;
+}
+
+.requirements-description {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 24px 0;
+}
+
+.position-requirements-container,
+.position-roles-container {
+  margin-bottom: 32px;
+}
+.roles-heading {
+  margin: 0 0 20px 0;
+}
+.roles-description-container {
+  width: 100%;
+}
+.roles-description {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 24px 0;
+}
+
+.details-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--white);
+  width: 100%;
+  max-width: 1110px;
+  margin: 24px auto 0;
+  padding: 24px 48px;
+  border-radius: 6px;
+}
+.details-footer-position {
+  min-width: 0;
+}
+.details-footer-apply-btn-container {
+  flex-shrink: 0;
+}
+.white-background {
+  background: var(--white);
+}
+.dark-background {
+  background: var(--very-dark-blue);
+}

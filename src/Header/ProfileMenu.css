@@ -1,0 +1,157 @@
+/* Lives INSIDE `.navbar-right-controls` (a flex row in `.Navbar-header`,
+   see Navbar-banner.jsx) as a normal flex item - it is no longer
+   `position: fixed`, so it scrolls and moves together with the rest of
+   the navbar instead of floating independently over the page.
+   `position: relative` here is only so the dropdown popup below can anchor
+   itself to this control (`position: absolute` on a popup relative to its
+   own trigger is the standard, necessary pattern for any dropdown menu -
+   it is not related to how this control itself is placed in the navbar,
+   which is done with flex). */
+.profile-menu-root {
+  position: relative;
+  font-family: var(--font-family);
+  display: flex;
+  align-items: center;
+}
+
+.profile-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: none;
+  border-radius: 24px;
+  padding: 6px 14px 6px 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(18, 23, 33, 0.18);
+}
+.body-midnight .profile-menu-trigger {
+  background: var(--very-dark-blue);
+}
+
+.profile-menu-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--violet);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.profile-menu-name {
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--midnight);
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.body-midnight .profile-menu-name {
+  color: var(--white);
+}
+
+.profile-menu-chevron {
+  font-size: 10px;
+  color: var(--dark-grey);
+}
+
+.profile-menu-guest-btn {
+  font-family: var(--font-family);
+  font-weight: var(--fw-bold);
+  font-size: 13px;
+  background: var(--violet);
+  color: var(--white);
+  border: none;
+  border-radius: 24px;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(18, 23, 33, 0.18);
+}
+.profile-menu-guest-btn:hover {
+  background: var(--light-violet);
+}
+
+.profile-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 200px;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(18, 23, 33, 0.22);
+  overflow: hidden;
+  padding: 8px 0;
+}
+.body-midnight .profile-menu-dropdown {
+  background: var(--very-dark-blue);
+}
+
+.profile-menu-dropdown-header {
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--light-grey);
+  margin-bottom: 6px;
+}
+.body-midnight .profile-menu-dropdown-header {
+  border-bottom: 1px solid #2a3348;
+}
+.profile-menu-dropdown-header .name {
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  color: var(--midnight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.body-midnight .profile-menu-dropdown-header .name {
+  color: var(--white);
+}
+.profile-menu-dropdown-header .sub {
+  font-size: 12px;
+  color: var(--dark-grey);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 14px;
+  color: var(--midnight);
+  padding: 10px 16px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.body-midnight .profile-menu-item {
+  color: var(--white);
+}
+.profile-menu-item:hover {
+  background: var(--light-grey);
+  color: var(--violet);
+}
+.body-midnight .profile-menu-item:hover {
+  background: #212a3d;
+}
+.profile-menu-item.danger {
+  color: #e35c5c;
+}
+
+@media screen and (max-width: 480px) {
+  .profile-menu-name {
+    display: none;
+  }
+  .profile-menu-trigger {
+    padding: 6px;
+  }
+}

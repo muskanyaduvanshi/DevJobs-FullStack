@@ -1,0 +1,63 @@
+/* A small self-contained utility bar for auth/profile links.
+   Deliberately NOT part of the existing absolutely-positioned
+   Navbar-header system (see Navbar.css) so it can't interfere with the
+   pixel-perfect original layout across breakpoints. It simply sits in
+   normal document flow above the existing header. */
+.auth-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px;
+  background: var(--midnight);
+  flex-wrap: wrap;
+}
+.body-midnight .auth-bar {
+  background: #0d1119;
+}
+
+.auth-bar a,
+.auth-bar button {
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--white);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.auth-bar a:hover,
+.auth-bar button:hover {
+  opacity: 1;
+  color: var(--light-violet);
+}
+
+.auth-bar-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 6px;
+  background: var(--light-grey);
+}
+
+.auth-bar-divider {
+  color: var(--gray);
+  opacity: 0.6;
+}
+
+@media screen and (max-width: 767px) {
+  .auth-bar {
+    justify-content: center;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .auth-bar a,
+  .auth-bar button {
+    font-size: 12px;
+  }
+}

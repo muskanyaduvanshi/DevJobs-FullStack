@@ -1,0 +1,239 @@
+@media screen and (min-width: 320px) and (max-width: 767px) {
+  body {
+    position: relative;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .route-content-offset {
+    padding-top: 95px;
+  }
+  .Navbar-header {
+    position: absolute;
+    z-index: 100;
+    width: 100%;
+    height: 95px;
+    left: 0px;
+    top: 0px;
+    background-image: url("../../assets/mobile/bg-pattern-header.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+  .navbar-logo {
+    height: 32px;
+    width: 115px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .navbar-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .icon-moon {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 67px;
+    top: 2px;
+  }
+  .icon-sun {
+    position: absolute;
+    width: 20px;
+    height: 18.6px;
+    left: -37px;
+    top: 3px;
+  }
+  .filter-bar {
+    position: absolute;
+    width: 327px;
+    height: 80px;
+    left: 24px;
+    top: 55px;
+  }
+  .filter-search-container {
+    justify-content: space-evenly;
+    flex-direction: row-reverse;
+    position: absolute;
+    width: 327px;
+    height: 80px;
+    left: 24px;
+  }
+  .filter-search-container > input {
+    position: absolute;
+    left: 24px;
+    height: 16px;
+    width: 105px;
+    top: 31px;
+    line-height: 20px;
+  }
+  .filter-search-container::after {
+    display: none;
+  }
+  .filter-location-container::after {
+    width: 353px;
+    height: 1px;
+    left: -50px;
+    top: 48px;
+    z-index: 10;
+  }
+
+  .icon-filter {
+    display: block;
+    position: absolute;
+    left: 195px;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+    background: var(--white);
+    cursor: pointer;
+  }
+  .spinner {
+    width: 65px;
+    height: 65px;
+  }
+  .filter-search-container > label {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    left: 233px;
+    top: 16px;
+    background: var(--violet);
+  }
+  /* icon-search svg image color change to white  */
+  /* first brightness and saturate needed to obtain desire color */
+  .icon-search {
+    filter: brightness(0) saturate(100%) invert(100%) sepia(93%) saturate(0%)
+      hue-rotate(252deg) brightness(113%) contrast(100%);
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 14px;
+    top: 14px;
+  }
+  .filter-location-container {
+    display: none;
+  }
+  .filter-fullTime-container {
+    display: none;
+    width: 148px;
+    height: 24px;
+    left: 24px;
+    top: 240px;
+  }
+  .full-time-checkbox {
+    position: absolute;
+    right: 84%;
+    margin-bottom: 24px;
+  }
+  .filter-fullTime-container > label {
+    margin-bottom: 24px;
+    position: absolute;
+    width: 110px;
+    height: 20px;
+    left: 40px;
+    line-height: 20px;
+  }
+  .filter-button {
+    display: none;
+    position: absolute;
+    width: 279px;
+    height: 48px;
+    left: 24px;
+    top: 274px;
+    z-index: 10;
+  }
+  /* contents style section */
+  .main-container {
+    left: 50%;
+    transform: translate(-50%, 0%);
+    top: 167px;
+    width: 327px;
+  }
+  .cards-container {
+    grid-template-columns: repeat(1, 327px);
+    grid-row-gap: 49px;
+    padding-top: 10%;
+  }
+  .card {
+    width: 327px;
+  }
+  .load-more-btn-container {
+    margin: 32px auto;
+  }
+
+  /* details page styles */
+  .details-header-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+    margin: 24px 16px 0;
+    width: auto;
+  }
+  .details-company-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    margin: -48px auto 0;
+  }
+  .details-companyNameSite-container {
+    align-items: center;
+    text-align: center;
+  }
+  .details-companyLink-btn-container {
+    margin-left: 0;
+    width: 100%;
+  }
+  .details-companyLink-btn-container .button-light-grey,
+  .details-companyLink-btn-container .dark-button {
+    width: 100%;
+  }
+  .details-position-info-container {
+    margin: 16px 16px 0;
+    width: auto;
+  }
+  .details-main-info-container {
+    padding: 28px 20px 32px;
+  }
+  .details-position-about {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .details-position {
+    font-size: var(--fs-20);
+  }
+  .main-apply-now-btn-container {
+    width: 100%;
+  }
+  .btn-applyNow {
+    width: 100%;
+  }
+  .list-container {
+    margin-left: 24px;
+  }
+  .requirements-list > li::before {
+    margin-right: 28px;
+  }
+  .details-footer {
+    padding: 20px;
+    justify-content: center;
+    margin: 16px 16px 24px;
+    width: auto;
+  }
+  .details-footer-apply-btn-container {
+    width: 100%;
+  }
+  .details-footer-apply-btn-container .btn-applyNow {
+    width: 100%;
+  }
+  .details-footer-position {
+    display: none;
+  }
+}

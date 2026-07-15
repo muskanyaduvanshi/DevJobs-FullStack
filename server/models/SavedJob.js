@@ -1,0 +1,15 @@
+const mongoose = require("mongoose");
+
+const SavedJobSchema = new mongoose.Schema(
+  {
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    jobId: { type: mongoose.Schema.Types.ObjectId, ref: "Job", required: true },
+    savedAt: { type: Date, default: Date.now },
+  },
+  { timestamps: true }
+);
+
+// a user may only save a given job once
+SavedJobSchema.index({ userId: 1, jobId: 1 }, { unique: true });
+
+module.exports = mongoose.model("SavedJob", SavedJobSchema);
